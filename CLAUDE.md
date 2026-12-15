@@ -1,6 +1,6 @@
 # CLAUDE.md: start here
 
-Read this file first in every new chat, then read `TODO.md`. These two files are
+Read this file first in every new chat, then the open issues and milestones on GitHub. This file and the issues are
 the project's memory. Chats come and go; these files don't.
 **If the files and your memory disagree, the files win.**
 
@@ -17,6 +17,25 @@ does, good enough for me to read it and decide. If I can't follow it, it waits.
 Why: I don't trust Claude's output by default. Anything with my name on it is my
 responsibility, even when Claude is the one who got it wrong. I'm here to learn and
 get things done, not to have Claude do it for me (boilerplate aside).
+
+## Tracking work: issues, labels and milestones
+
+Work is tracked as GitHub issues on snkiz/FoxMica, one issue per chunk of work, with labels and a milestone. Check the
+live lists on GitHub before sorting; this list can fall behind.
+
+- Labels: kind (`bug`, `enhancement`, `documentation`, `accessibility`, `Idea`), area (`Tabs`, `Mica+` for StockMica+,
+  `OtherOS` for Linux/GTK and macOS, `Upstream` for FoxOne, Wintego or Mozilla), and triage (`question`, `help wanted`,
+  `Useability`, `duplicate`, `invalid`, `wontfix`).
+- Milestones come in two kinds. **Buckets** hold related work with no deadline: `Latter` (unsorted ideas and small
+  bugs), `Theme/OS aware palette`, `GTK issues`. **Next-n** is what the next release gets: from now on these are named
+  `next-1`, `next-2` and so on (as in the Magrathea project), and issues are moved into one from their bucket.
+  `1.1 Refactor A` and `1.1 Refactor B` keep their names because they were made before this rule: A is the 1.1.4
+  release (build on FoxOne 4.1.4, dead settings and redundant patches out, the light palette), B is the long tail
+  (CI, style pass, option trims, docs and wiki, README and screenshots, release checklist, the FirefoxCSS-Store listing).
+- Version rule: FoxMica's version tracks FoxOne's (FoxOne 4.1.4 -> FoxMica 1.1.4). A FoxMica-only release with no FoxOne
+  release to ride on adds an extra point (1.1.4.1).
+- `TODO.md` is retired: its open items moved to issues on 2026-12-15 (#47 to #77, plus the older open ones). Old chats
+  say `tdN`; the issue body names the td number it came from. Never write a bare number: `tdN` or `#N`.
 
 ## What this is
 
@@ -74,9 +93,9 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
   grab gap, a spring before the field replaces the gap before it, and the auto margin after the field always stays
   (Firefox caps a spring at 112px, so a spring cannot soak up the row; without the auto margin the puzzle left the
   corner). The tabs follow `--uc-rounded` through `--ut-tab-rounded`. The entries below this one are older and partly
-  out of date (the 1.0.4 to 1.0.9 releases were never written up here); `TODO.md` and the GitHub releases are current.
+  out of date (the 1.0.4 to 1.0.9 releases were never written up here); the issues and the GitHub releases are current.
 - **Branch `1.1-refactor` (2026-11-17): the move to FoxOne 4.1.** `vendor/` is Firn's `4.1-cleanup` branch
-  (`4.0.11+4.1-cleanup`, not a release). The build stops at patch 10. The list of what 4.1 removes is in `TODO.md`,
+  (`4.0.11+4.1-cleanup`, not a release). The build stops at patch 10. The list of what 4.1 removes is in #48,
   under Now. `main` stays on 1.0.11.
 - **Upstream, 2026-11-16:** FoxOne PR #104 (issue #101): smaller badges on the collapsed vertical strip and on pinned
   tabs, mirrored with the sidebar on the right. Open, waiting on Firn.
@@ -154,7 +173,6 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
   icon reveals; FoxOne #54, #55, #58, #59), so our 7b/7c overrides are gone. Find-bar fix and `--uc-row-height`
   landed in 3.8.8. FoxMica keeps click-to-cancel (override 7e), Forward-only hiding, and the trust-label and PiP
   switches.
-- `TODO.md` maps items to issue numbers. Items are `tdN`, issues are `#N`; never a bare number.
 - Built and hand-tested on Nightly with Nova on (the default) and off, and on ESR 153. Beta, Release and Developer
   Edition only get a look when a change touches them or he is tracking one down. Proton/old look is a dead end.
 - Daily browser is ESR 153 (updated 2026-10-28; it was ESR 140).
@@ -227,6 +245,6 @@ from ABOUT-ME.md) out of every file here, including notes and issue text.
 
 ## End of a session
 
-Before closing a chat, update "Where things stand" and `TODO.md`, then commit in
+Before closing a chat, update "Where things stand" and the issues, then commit in
 GitHub Desktop **and click Push origin** (top bar). Commit alone only saves locally.
 A new chat should be able to pick up from these files alone.
