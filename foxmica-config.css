@@ -100,9 +100,6 @@
   --uc-urlbar-min-width: min(32vw, 290px);
   --uc-urlbar-max-width: min(48vw, 560px);
 
-  --uc-urlbar-icons-reveal: 1;      /* URL-bar icons (reader, translations, add-to-taskbar, add-ons, permissions)
-                                    reveal mode; (0 = on URL-bar hover and focus, 1 = hover only on the bookmark
-                                    star or the shield.). *Ignored while --uc-hide-urlbar-buttons is 1. */
   --ut-hide-pip-button: 1;          /* Hide the picture-in-picture button in the URL bar. The video has its own button.
                                     this one stays visible for as long as a video plays. 0 = leave it. */
 
@@ -110,7 +107,6 @@
     /* -- Context Menu -- */
       --uc-show-context-splitview: 1; /* "Open Link in Split View" (0 = hidden, 1 = visible) */
   
-  --uc-container-line-top: 1;       /* Container tab indicator line (0 = bottom edge, 1 = top) */
   --uc-show-loading-progress: 1;    /* Tab loading progress bar (1 = show, 0 = hide) */
   --ut-tab-radius: 6px;             /* Top corners of tabs. 8px is WinUI's, but Firefox renders it rounder */
   --ut-tab-top-gap: 2px;            /* Gap above the tabs; they run flush to the bottom of the bar */
@@ -179,7 +175,6 @@
   /* ========================================================================
      ADVANCED (leave alone unless you know why)
      ======================================================================== */
-  --uc-hide-nav-buttons: 0;     /* Remove Nav buttons for mouse button and shortcut users (1 = hide, 0 = show) */
   
   --uc-hide-urlbar-buttons: 0;  /* Fully hide shield (tracking protection), and star (reader mode, translations...)
                                 so they can't be misclicked aiming for the URL bar 
