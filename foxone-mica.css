@@ -1,5 +1,5 @@
 /* BUILT FILE - do not edit by hand.
-   FoxMica 1.0.11: FoxOne 4.1.4 (vendor/userChrome.css) plus patches/userChrome/.
+   FoxMica 1.1.4: FoxOne 4.1.4 (vendor/userChrome.css) plus patches/userChrome/.
    Made by scripts/assemble.mjs. Change the patches, then rebuild. */
 /*==============================================================================================*
 
@@ -2139,7 +2139,7 @@ sidebar-main {
      trees – style the input directly. #1f1f1f: FoxOne's compiled-in field
      dark (matches the in-content standins). */
   input[type="search"] {
-    background-color: #1f1f1f !important;
+    background-color: var(--uc-color-base) !important;
   }
 
   /* Field radius: same global tokens as the about: pages in userContent
@@ -2159,7 +2159,7 @@ sidebar-main {
   sidebar-tab-row[selected],
   sidebar-bookmark-row[selected] {
     background-color: transparent !important;
-    color: #fabd2f !important;
+    color: var(--uc-color-hover) !important;
   }
 
   /* Hover – accent frame, no fill, same as the Library rows. Native fills
@@ -2175,7 +2175,7 @@ sidebar-main {
   details > summary:is(:hover, :active),
   .bookmark-folder-label:is(:hover, :active) {
     background-color: transparent !important;
-    box-shadow: inset 0 0 0 1px #fabd2f !important;
+    box-shadow: inset 0 0 0 1px var(--uc-color-hover) !important;
     border-radius: var(--uc-radius-surface, 0) !important;
   }
 
@@ -2184,17 +2184,17 @@ sidebar-main {
      #1f1f1f is in dark; #b57614 = --uc-light-color-accent. */
   @media (prefers-color-scheme: light) {
     input[type="search"] {
-      background-color: #f9f5d7 !important;
+      background-color: var(--uc-color-base) !important;
     }
     sidebar-tab-row[selected],
     sidebar-bookmark-row[selected] {
-      color: #b57614 !important;
+      color: var(--uc-color-accent) !important;
     }
     sidebar-tab-row:not([selected]):is(:hover, :active),
     sidebar-bookmark-row:not([selected]):is(:hover, :active),
     details > summary:is(:hover, :active),
     .bookmark-folder-label:is(:hover, :active) {
-      box-shadow: inset 0 0 0 1px #b57614 !important;
+      box-shadow: inset 0 0 0 1px var(--uc-color-accent) !important;
     }
   }
 }
@@ -2209,7 +2209,7 @@ sidebar-main {
    light-scheme block, same split as the Library block. */
 @-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml") {
   input[type="search"] {
-    background-color: #1f1f1f !important;
+    background-color: var(--uc-color-base) !important;
   }
   /* Field radius, same tokens as the sidebar/ block above. */
   :root {
@@ -2224,13 +2224,13 @@ sidebar-main {
   }
   treechildren::-moz-tree-cell-text(selected),
   treechildren::-moz-tree-cell-text(selected, focus) {
-    color: #fabd2f !important;
+    color: var(--uc-color-hover) !important;
   }
   treechildren::-moz-tree-image(selected),
   treechildren::-moz-tree-image(selected, focus),
   treechildren::-moz-tree-twisty(selected),
   treechildren::-moz-tree-twisty(selected, focus) {
-    fill: #fabd2f !important;
+    fill: var(--uc-color-hover) !important;
   }
 
   /* Keyboard-cursor ring off and hover as an accent frame, both copied
@@ -2242,25 +2242,25 @@ sidebar-main {
   }
   treechildren::-moz-tree-row(hover) {
     background-color: transparent !important;
-    border: 1px solid #fabd2f !important;
+    border: 1px solid var(--uc-color-hover) !important;
   }
 
   @media (prefers-color-scheme: light) {
     input[type="search"] {
-      background-color: #f9f5d7 !important;
+      background-color: var(--uc-color-base) !important;
     }
     treechildren::-moz-tree-row(hover) {
-      border-color: #b57614 !important;
+      border-color: var(--uc-color-accent) !important;
     }
     treechildren::-moz-tree-cell-text(selected),
     treechildren::-moz-tree-cell-text(selected, focus) {
-      color: #b57614 !important;
+      color: var(--uc-color-accent) !important;
     }
     treechildren::-moz-tree-image(selected),
     treechildren::-moz-tree-image(selected, focus),
     treechildren::-moz-tree-twisty(selected),
     treechildren::-moz-tree-twisty(selected, focus) {
-      fill: #b57614 !important;
+      fill: var(--uc-color-accent) !important;
     }
   }
 }
@@ -4224,40 +4224,40 @@ html[id^="taskbartab"] #unified-extensions-button {
   outline: none !important;
 }
 #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
-  color: #ffda85 !important;
+  color: var(--uc-color-hover) !important;
 }
 #editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
 #editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
-  fill: #ffda85 !important;
+  fill: var(--uc-color-hover) !important;
 }
 #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
 #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
-  color: #fabd2f !important;
+  color: var(--uc-color-hover) !important;
 }
 #editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
 #editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
 #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
 #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
-  fill: #fabd2f !important;
+  fill: var(--uc-color-hover) !important;
 }
 
 @media (prefers-color-scheme: light) {
   #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
-    color: #855d22 !important;
+    color: var(--uc-color-accent) !important;
   }
   #editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
   #editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
-    fill: #855d22 !important;
+    fill: var(--uc-color-accent) !important;
   }
   #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
   #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
-    color: #b57614 !important;
+    color: var(--uc-color-accent) !important;
   }
   #editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
   #editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
   #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
   #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
-    fill: #b57614 !important;
+    fill: var(--uc-color-accent) !important;
   }
 }
 
@@ -4319,14 +4319,14 @@ html[id^="taskbartab"] #unified-extensions-button {
   }
   treechildren::-moz-tree-cell-text(selected),
   treechildren::-moz-tree-cell-text(selected, focus) {
-    color: #fabd2f !important;
+    color: var(--uc-color-hover) !important;
   }
   /* Folder/page icons and twisties are context-fill – follow the text. */
   treechildren::-moz-tree-image(selected),
   treechildren::-moz-tree-image(selected, focus),
   treechildren::-moz-tree-twisty(selected),
   treechildren::-moz-tree-twisty(selected, focus) {
-    fill: #fabd2f !important;
+    fill: var(--uc-color-hover) !important;
   }
 
   /* Keyboard-cursor dashed ring: redundant next to the amber text
@@ -4342,22 +4342,22 @@ html[id^="taskbartab"] #unified-extensions-button {
   /* Hover – accent frame, no fill. */
   treechildren::-moz-tree-row(hover) {
     background-color: transparent !important;
-    border: 1px solid #fabd2f !important;
+    border: 1px solid var(--uc-color-hover) !important;
   }
 
   @media (prefers-color-scheme: light) {
     treechildren::-moz-tree-cell-text(selected),
     treechildren::-moz-tree-cell-text(selected, focus) {
-      color: #b57614 !important;
+      color: var(--uc-color-accent) !important;
     }
     treechildren::-moz-tree-image(selected),
     treechildren::-moz-tree-image(selected, focus),
     treechildren::-moz-tree-twisty(selected),
     treechildren::-moz-tree-twisty(selected, focus) {
-      fill: #b57614 !important;
+      fill: var(--uc-color-accent) !important;
     }
     treechildren::-moz-tree-row(hover) {
-      border-color: #b57614 !important;
+      border-color: var(--uc-color-accent) !important;
     }
   }
 
@@ -4866,9 +4866,7 @@ html[id^="taskbartab"] #unified-extensions-button {
    (--toolbar-edge-padding) and 6px on ESR 153, which has no edge token and uses --toolbar-padding-inline, so the
    extra is +2 on Nightly and +4 on ESR at outer 2. Both are shared tokens, readable here on :root.
    FoxOne's own default (38) is a 36px box + 2 at stock normal on Nightly.
-   The tab strip's reserve is those two, --uc-drag-space and one regular button for the new-tab "+" (--uc-newtab-width).
-   Without that last one the "+" ate into the grab space. --uc-toolbar-button-width is 0: the extension icons
-   beside the strip push it aside on their own.
+   (FoxOne 4.1 dropped --uc-toolbar-button-width and --uc-newtab-width, so FoxMica no longer sets them.)
    This file loads before foxmica-config.css and foxmica-tabs.css, so either can still override a value. Mica+ zeroes
    the two widths on the toolbox (patch 46), which is closer than :root, so that still wins there.
    ========================================================================== */
@@ -4877,8 +4875,6 @@ html[id^="taskbartab"] #unified-extensions-button {
   --ut-btn-end-extra: calc(var(--toolbar-edge-padding, var(--toolbar-padding-inline, 6px)) - var(--ut-btn-outer, 2px));
   --uc-extensions-button-width: calc(var(--ut-btn-box) + var(--ut-btn-end-extra));
   --uc-hamburger-width: var(--ut-btn-box);
-  --uc-toolbar-button-width: 0px;
-  --uc-newtab-width: var(--ut-btn-box);
 }
 
 /* The tab bar's buttons follow the same two padding values as the nav bar's (foxmica-tabs.css sets them on the nav
@@ -5656,4 +5652,56 @@ findbar {
   --uc-autohide-nav-buttons: 0;
   --uc-hide-disabled-nav-buttons: 1;
   --ut-hide-disabled-nav: 1;
+}
+
+/* ==========================================================================
+   AUDIO BADGE (#53): the speaker badge in FoxMica's colours.
+   FoxMica's accent (#325c78) is too dark to read on the dark bar, so the badge uses the puzzle colour
+   (--ut-puzzle-color, the hover colour by default) the same way the puzzle icon does: it passes 3:1 in both schemes.
+   - Pinned tabs and the collapsed vertical strip: FoxOne's 12px plate, glyph in the puzzle colour, swapped on hover.
+   - Normal tabs: white plate at rest is FoxOne's and stays. On hover the plate takes the puzzle colour and hugs the
+     glyph (no padding, round) instead of FoxOne's larger accent circle.
+   ========================================================================== */
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]),
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  fill: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+}
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover,
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  background-color: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  fill: var(--uc-color-base) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-overlay:not([pinned], [sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  stroke: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  background-color: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Normal tabs on current Firefox: the speaker is a separate button (.tab-audio-button, a moz-button), not the
+   overlay above. Its plate is sized by --button-size-icon-small, which Firefox sets to the tab's 24px button size,
+   around a 12px glyph. These shrink the plate to the glyph plus 1px a side, so it hugs it like the pinned badge. */
+.tabbrowser-tab .tab-audio-button {
+  --button-size-icon-small: 14px !important;
+  --button-min-height-small: 14px !important;
+  --button-border-radius: 50% !important;
+}
+
+/* ==========================================================================
+   LIGHT-MODE TOOLBAR ICONS: full strength.
+   Firefox's token for toolbar icons is light-dark(currentColor at 69%, currentColor): in light mode the icons are
+   drawn 31% see-through (toolkit tokens-shared.css). Over Mica that lets the backdrop tint them, so they came out
+   pale and purple-ish (the VPN button showed it most). Here they take the palette text colour at full strength.
+   Dark mode is untouched (the token is already full strength there).
+   ========================================================================== */
+
+@media (prefers-color-scheme: light) {
+  :root:not([lwtheme]) :is(#nav-bar, #TabsToolbar, #PersonalToolbar, #toolbar-menubar) {
+    --toolbarbutton-icon-fill: var(--uc-color-text) !important;
+    color: var(--uc-color-text) !important;
+  }
 }

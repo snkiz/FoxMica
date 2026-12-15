@@ -1,5 +1,5 @@
 /* BUILT FILE - do not edit by hand.
-   FoxMica 1.0.11: FoxOne 4.1.4 (vendor/userContent.css) plus patches/userContent/.
+   FoxMica 1.1.4: FoxOne 4.1.4 (vendor/userContent.css) plus patches/userContent/.
    Made by scripts/assemble.mjs. Change the patches, then rebuild. */
 /*==============================================================================================*
 
@@ -172,14 +172,15 @@
 :root {
   --uc-color-border:  #504945;   /* Gruvbox bg2, neutral control hairline */
   /* --uc-color-base again, as a backdrop-filter chain for about:blank (see
-     BLANK PAGES). For a neutral grey: invert(level / 255), here 40 / 255.
-     FoxOne's Gruvbox value: it does not follow foxmica-config.css yet. */
-  --uc-blank-filter: brightness(0) invert(0.157);
+     BLANK PAGES). For a neutral grey: invert(level / 255). FoxMica's bases are
+     neutral greys: #333333 = 51 / 255 dark, #f2f2f2 = 242 / 255 light.
+     Change these when you change --uc-color-base or --uc-light-color-base. */
+  --uc-blank-filter: brightness(0) invert(0.2);
 }
 @media (prefers-color-scheme: light) {
   :root {
     --uc-color-border:  #d5c4a1;
-    --uc-blank-filter: brightness(0) invert(0.819) sepia(0.726) hue-rotate(5.5deg);
+    --uc-blank-filter: brightness(0) invert(0.949);
   }
 }
 
