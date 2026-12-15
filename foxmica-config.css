@@ -26,19 +26,16 @@
                                   lighter on dark, darker on light. */
 
   /* ---- LIGHT MODE ---- */
-  /* Light palette (Gruvbox Light) – used instead of the five above whenever
-    Firefox runs a light colour scheme: about:addons → Themes → "Hell", the
-    built-in "Hell" theme, or "System" on a light OS. Same roles. The accent
-    is Gruvbox Light's own yellow, not #fabd2f: FoxOne uses the accent as a
-    TEXT colour (hover, selected tab, links), and bright amber on a light
-    ground is unreadable. */
-    
-  --uc-light-color-base: #fbf1c7;
-  --uc-light-color-surface: #ebdbb2;
-  --uc-light-color-accent: #b57614;
-  --uc-light-color-text: #3c3836;
-  --uc-light-color-hover: #ba7614;
-  --uc-light-tab-hover-text: #855d22;
+  /* Light palette (borrowed from Magrathea: steel blue on neutral greys) – used instead of the five above whenever
+    Firefox runs a light colour scheme: about:addons → Themes → "Hell", the built-in "Hell" theme, or "System" on a
+    light OS. Same roles. Light mode flips the dark set: the accent #325c78 is dark enough to be the text colour here,
+    and #627988 (hover) is only for icons and backgrounds (3:1, not enough for text). */
+  --uc-light-color-base: #f2f2f2;
+  --uc-light-color-surface: #ebebeb;
+  --uc-light-color-accent: #325c78;
+  --uc-light-color-text: #1c1c1c;
+  --uc-light-color-hover: #627988;
+  --uc-light-tab-hover-text: #325c78;
 
   /* ---- THE BAR ---- */
   /* Height of the whole one-line bar (tabs, URL bar, hamburger, puzzle button) for each of Firefox's three UI densities
@@ -215,5 +212,6 @@
     --uc-color-text:    var(--uc-light-color-text);
     --uc-color-hover:   var(--uc-light-color-hover);
     --uc-tab-hover-text: var(--uc-light-tab-hover-text);
+    --ut-puzzle-color: var(--uc-light-color-accent);  /* the dark accent reads fine on light, no need for the hover colour */
   }
 }

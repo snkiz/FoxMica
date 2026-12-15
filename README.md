@@ -34,12 +34,13 @@ Firefox's own two rows (tabs above, URL bar below) with the same Mica look and p
 
 Just the Explorer-style tabs, on regular Firefox or under another theme, and nothing else. The colours follow whatever theme is in use. To turn it on, comment out every `@import` above `foxmica-tabs.css` in `userChrome.css`; only `userChrome.css` and `foxmica-tabs.css` are needed. [More about the tabs](https://github.com/snkiz/FoxMica/blob/main/docs/oem-tabs.md).
 
-## New in 1.0
+## New in 1.1.4
 
-- **ESR 153 works.** The URL bar widens while you type again and the selected tab's text has the right colour. FoxOne 4.0 took the URL fix.
-- **The extension drawer works in PWAsForFirefox windows**, and a new setting (`--ut-drawer-side`) picks which side of the puzzle button it opens on.
-- **StockMica+ has more room around the URL field**, and the vertical tab list is no longer forced to one bar height.
-- **Built on FoxOne 4.0**: the bookmarks bar reveals only when the pointer rests on the URL text, and the find bar moves down out of its way only while it is open.
+- **Built on FoxOne 4.1.4.** FoxMica's version now follows FoxOne's. Three old settings are gone; see the upgrade note in the changelog.
+- **A new light palette:** steel blue on neutral greys instead of Gruvbox Light, with full-strength toolbar icons.
+- **The sidebar, Library and bookmark trees follow the palette** (no more amber), and so does a blank tab.
+- **Audio badges you can read**, with a plate that hugs the speaker.
+- **Dark mode tip:** set `widget.windows.mica.toplevel-backdrop` to `2` for a more see-through bar (see the prefs table).
 
 The full list is in [CHANGELOG.md](CHANGELOG.md) old versions on the tag. It's a live file.
 
