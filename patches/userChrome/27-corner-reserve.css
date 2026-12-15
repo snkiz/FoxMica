@@ -13,9 +13,7 @@
    (--toolbar-edge-padding) and 6px on ESR 153, which has no edge token and uses --toolbar-padding-inline, so the
    extra is +2 on Nightly and +4 on ESR at outer 2. Both are shared tokens, readable here on :root.
    FoxOne's own default (38) is a 36px box + 2 at stock normal on Nightly.
-   The tab strip's reserve is those two, --uc-drag-space and one regular button for the new-tab "+" (--uc-newtab-width).
-   Without that last one the "+" ate into the grab space. --uc-toolbar-button-width is 0: the extension icons
-   beside the strip push it aside on their own.
+   (FoxOne 4.1 dropped --uc-toolbar-button-width and --uc-newtab-width, so FoxMica no longer sets them.)
    This file loads before foxmica-config.css and foxmica-tabs.css, so either can still override a value. Mica+ zeroes
    the two widths on the toolbox (patch 46), which is closer than :root, so that still wins there.
    ========================================================================== */
@@ -24,8 +22,6 @@
   --ut-btn-end-extra: calc(var(--toolbar-edge-padding, var(--toolbar-padding-inline, 6px)) - var(--ut-btn-outer, 2px));
   --uc-extensions-button-width: calc(var(--ut-btn-box) + var(--ut-btn-end-extra));
   --uc-hamburger-width: var(--ut-btn-box);
-  --uc-toolbar-button-width: 0px;
-  --uc-newtab-width: var(--ut-btn-box);
 }
 
 /* The tab bar's buttons follow the same two padding values as the nav bar's (foxmica-tabs.css sets them on the nav

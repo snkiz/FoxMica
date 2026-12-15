@@ -57,9 +57,9 @@
       padding-block: 0 !important;
       opacity: 1 !important;
       transition-delay:
-        var(--uc-dynamic-bookmarks-hover-delay),
-        var(--uc-dynamic-bookmarks-hover-delay),
-        var(--uc-dynamic-bookmarks-hover-delay) !important;
+        var(--uc-hover-reveal-delay),
+        var(--uc-hover-reveal-delay),
+        var(--uc-hover-reveal-delay) !important;
     }
   }
 

@@ -1,0 +1,363 @@
+# 60-palette-literals.patch
+# Why: FoxOne writes its Gruvbox colours out as literals in the sidebar, Library and edit-bookmark trees, so they
+# ignore the palette. This points them at the palette variables (dark: --uc-color-hover, light: --uc-color-accent).
+# FoxOne's comment says ::-moz-tree-* can't read variables, but Firefox's own places/sidebar.css uses var() there.
+# If the tree rows lose their colour, the literal version is in Claude outputs/60-palette-literals.literal-version.patch.
+
+<<<<<<< FIND
+     trees – style the input directly. #1f1f1f: FoxOne's compiled-in field
+     dark (matches the in-content standins). */
+  input[type="search"] {
+    background-color: #1f1f1f !important;
+  }
+
+  /* Field radius: same global tokens as the about: pages in userContent
+=======
+     trees – style the input directly. #1f1f1f: FoxOne's compiled-in field
+     dark (matches the in-content standins). */
+  input[type="search"] {
+    background-color: var(--uc-color-base) !important;
+  }
+
+  /* Field radius: same global tokens as the about: pages in userContent
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  sidebar-tab-row[selected],
+  sidebar-bookmark-row[selected] {
+    background-color: transparent !important;
+    color: #fabd2f !important;
+  }
+
+  /* Hover – accent frame, no fill, same as the Library rows. Native fills
+=======
+  sidebar-tab-row[selected],
+  sidebar-bookmark-row[selected] {
+    background-color: transparent !important;
+    color: var(--uc-color-hover) !important;
+  }
+
+  /* Hover – accent frame, no fill, same as the Library rows. Native fills
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  details > summary:is(:hover, :active),
+  .bookmark-folder-label:is(:hover, :active) {
+    background-color: transparent !important;
+    box-shadow: inset 0 0 0 1px #fabd2f !important;
+    border-radius: var(--uc-radius-surface, 0) !important;
+  }
+
+=======
+  details > summary:is(:hover, :active),
+  .bookmark-folder-label:is(:hover, :active) {
+    background-color: transparent !important;
+    box-shadow: inset 0 0 0 1px var(--uc-color-hover) !important;
+    border-radius: var(--uc-radius-surface, 0) !important;
+  }
+
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+     #1f1f1f is in dark; #b57614 = --uc-light-color-accent. */
+  @media (prefers-color-scheme: light) {
+    input[type="search"] {
+      background-color: #f9f5d7 !important;
+    }
+    sidebar-tab-row[selected],
+    sidebar-bookmark-row[selected] {
+      color: #b57614 !important;
+    }
+    sidebar-tab-row:not([selected]):is(:hover, :active),
+    sidebar-bookmark-row:not([selected]):is(:hover, :active),
+    details > summary:is(:hover, :active),
+    .bookmark-folder-label:is(:hover, :active) {
+      box-shadow: inset 0 0 0 1px #b57614 !important;
+    }
+  }
+}
+=======
+     #1f1f1f is in dark; #b57614 = --uc-light-color-accent. */
+  @media (prefers-color-scheme: light) {
+    input[type="search"] {
+      background-color: var(--uc-color-base) !important;
+    }
+    sidebar-tab-row[selected],
+    sidebar-bookmark-row[selected] {
+      color: var(--uc-color-accent) !important;
+    }
+    sidebar-tab-row:not([selected]):is(:hover, :active),
+    sidebar-bookmark-row:not([selected]):is(:hover, :active),
+    details > summary:is(:hover, :active),
+    .bookmark-folder-label:is(:hover, :active) {
+      box-shadow: inset 0 0 0 1px var(--uc-color-accent) !important;
+    }
+  }
+}
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+   light-scheme block, same split as the Library block. */
+@-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+  input[type="search"] {
+    background-color: #1f1f1f !important;
+  }
+  /* Field radius, same tokens as the sidebar/ block above. */
+  :root {
+=======
+   light-scheme block, same split as the Library block. */
+@-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+  input[type="search"] {
+    background-color: var(--uc-color-base) !important;
+  }
+  /* Field radius, same tokens as the sidebar/ block above. */
+  :root {
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  }
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(selected, focus) {
+    color: #fabd2f !important;
+  }
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-image(selected, focus),
+  treechildren::-moz-tree-twisty(selected),
+  treechildren::-moz-tree-twisty(selected, focus) {
+    fill: #fabd2f !important;
+  }
+
+  /* Keyboard-cursor ring off and hover as an accent frame, both copied
+=======
+  }
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(selected, focus) {
+    color: var(--uc-color-hover) !important;
+  }
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-image(selected, focus),
+  treechildren::-moz-tree-twisty(selected),
+  treechildren::-moz-tree-twisty(selected, focus) {
+    fill: var(--uc-color-hover) !important;
+  }
+
+  /* Keyboard-cursor ring off and hover as an accent frame, both copied
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  }
+  treechildren::-moz-tree-row(hover) {
+    background-color: transparent !important;
+    border: 1px solid #fabd2f !important;
+  }
+
+  @media (prefers-color-scheme: light) {
+    input[type="search"] {
+      background-color: #f9f5d7 !important;
+    }
+    treechildren::-moz-tree-row(hover) {
+      border-color: #b57614 !important;
+    }
+    treechildren::-moz-tree-cell-text(selected),
+    treechildren::-moz-tree-cell-text(selected, focus) {
+      color: #b57614 !important;
+    }
+    treechildren::-moz-tree-image(selected),
+    treechildren::-moz-tree-image(selected, focus),
+    treechildren::-moz-tree-twisty(selected),
+    treechildren::-moz-tree-twisty(selected, focus) {
+      fill: #b57614 !important;
+    }
+  }
+}
+=======
+  }
+  treechildren::-moz-tree-row(hover) {
+    background-color: transparent !important;
+    border: 1px solid var(--uc-color-hover) !important;
+  }
+
+  @media (prefers-color-scheme: light) {
+    input[type="search"] {
+      background-color: var(--uc-color-base) !important;
+    }
+    treechildren::-moz-tree-row(hover) {
+      border-color: var(--uc-color-accent) !important;
+    }
+    treechildren::-moz-tree-cell-text(selected),
+    treechildren::-moz-tree-cell-text(selected, focus) {
+      color: var(--uc-color-accent) !important;
+    }
+    treechildren::-moz-tree-image(selected),
+    treechildren::-moz-tree-image(selected, focus),
+    treechildren::-moz-tree-twisty(selected),
+    treechildren::-moz-tree-twisty(selected, focus) {
+      fill: var(--uc-color-accent) !important;
+    }
+  }
+}
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  outline: none !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
+  color: #ffda85 !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
+  fill: #ffda85 !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
+  color: #fabd2f !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
+  fill: #fabd2f !important;
+}
+
+@media (prefers-color-scheme: light) {
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
+    color: #855d22 !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
+    fill: #855d22 !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
+    color: #b57614 !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
+    fill: #b57614 !important;
+  }
+}
+
+=======
+  outline: none !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
+  color: var(--uc-color-hover) !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
+  fill: var(--uc-color-hover) !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
+  color: var(--uc-color-hover) !important;
+}
+#editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
+#editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
+  fill: var(--uc-color-hover) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(hover) {
+    color: var(--uc-color-accent) !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(hover),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(hover) {
+    fill: var(--uc-color-accent) !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-cell-text(selected, focus) {
+    color: var(--uc-color-accent) !important;
+  }
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-image(selected, focus),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected),
+  #editBMPanel_folderTree > treechildren::-moz-tree-twisty(selected, focus) {
+    fill: var(--uc-color-accent) !important;
+  }
+}
+
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  }
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(selected, focus) {
+    color: #fabd2f !important;
+  }
+  /* Folder/page icons and twisties are context-fill – follow the text. */
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-image(selected, focus),
+  treechildren::-moz-tree-twisty(selected),
+  treechildren::-moz-tree-twisty(selected, focus) {
+    fill: #fabd2f !important;
+  }
+
+  /* Keyboard-cursor dashed ring: redundant next to the amber text
+=======
+  }
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(selected, focus) {
+    color: var(--uc-color-hover) !important;
+  }
+  /* Folder/page icons and twisties are context-fill – follow the text. */
+  treechildren::-moz-tree-image(selected),
+  treechildren::-moz-tree-image(selected, focus),
+  treechildren::-moz-tree-twisty(selected),
+  treechildren::-moz-tree-twisty(selected, focus) {
+    fill: var(--uc-color-hover) !important;
+  }
+
+  /* Keyboard-cursor dashed ring: redundant next to the amber text
+>>>>>>> REPLACE
+
+<<<<<<< FIND
+  /* Hover – accent frame, no fill. */
+  treechildren::-moz-tree-row(hover) {
+    background-color: transparent !important;
+    border: 1px solid #fabd2f !important;
+  }
+
+  @media (prefers-color-scheme: light) {
+    treechildren::-moz-tree-cell-text(selected),
+    treechildren::-moz-tree-cell-text(selected, focus) {
+      color: #b57614 !important;
+    }
+    treechildren::-moz-tree-image(selected),
+    treechildren::-moz-tree-image(selected, focus),
+    treechildren::-moz-tree-twisty(selected),
+    treechildren::-moz-tree-twisty(selected, focus) {
+      fill: #b57614 !important;
+    }
+    treechildren::-moz-tree-row(hover) {
+      border-color: #b57614 !important;
+    }
+  }
+
+=======
+  /* Hover – accent frame, no fill. */
+  treechildren::-moz-tree-row(hover) {
+    background-color: transparent !important;
+    border: 1px solid var(--uc-color-hover) !important;
+  }
+
+  @media (prefers-color-scheme: light) {
+    treechildren::-moz-tree-cell-text(selected),
+    treechildren::-moz-tree-cell-text(selected, focus) {
+      color: var(--uc-color-accent) !important;
+    }
+    treechildren::-moz-tree-image(selected),
+    treechildren::-moz-tree-image(selected, focus),
+    treechildren::-moz-tree-twisty(selected),
+    treechildren::-moz-tree-twisty(selected, focus) {
+      fill: var(--uc-color-accent) !important;
+    }
+    treechildren::-moz-tree-row(hover) {
+      border-color: var(--uc-color-accent) !important;
+    }
+  }
+
+>>>>>>> REPLACE

@@ -26,19 +26,16 @@
                                   lighter on dark, darker on light. */
 
   /* ---- LIGHT MODE ---- */
-  /* Light palette (Gruvbox Light) – used instead of the five above whenever
-    Firefox runs a light colour scheme: about:addons → Themes → "Hell", the
-    built-in "Hell" theme, or "System" on a light OS. Same roles. The accent
-    is Gruvbox Light's own yellow, not #fabd2f: FoxOne uses the accent as a
-    TEXT colour (hover, selected tab, links), and bright amber on a light
-    ground is unreadable. */
-    
-  --uc-light-color-base: #fbf1c7;
-  --uc-light-color-surface: #ebdbb2;
-  --uc-light-color-accent: #b57614;
-  --uc-light-color-text: #3c3836;
-  --uc-light-color-hover: #ba7614;
-  --uc-light-tab-hover-text: #855d22;
+  /* Light palette (borrowed from Magrathea: steel blue on neutral greys) – used instead of the five above whenever
+    Firefox runs a light colour scheme: about:addons → Themes → "Hell", the built-in "Hell" theme, or "System" on a
+    light OS. Same roles. Light mode flips the dark set: the accent #325c78 is dark enough to be the text colour here,
+    and #627988 (hover) is only for icons and backgrounds (3:1, not enough for text). */
+  --uc-light-color-base: #f2f2f2;
+  --uc-light-color-surface: #ebebeb;
+  --uc-light-color-accent: #325c78;
+  --uc-light-color-text: #1c1c1c;
+  --uc-light-color-hover: #627988;
+  --uc-light-tab-hover-text: #325c78;
 
   /* ---- THE BAR ---- */
   /* Height of the whole one-line bar (tabs, URL bar, hamburger, puzzle button) for each of Firefox's three UI densities
@@ -100,9 +97,6 @@
   --uc-urlbar-min-width: min(32vw, 290px);
   --uc-urlbar-max-width: min(48vw, 560px);
 
-  --uc-urlbar-icons-reveal: 1;      /* URL-bar icons (reader, translations, add-to-taskbar, add-ons, permissions)
-                                    reveal mode; (0 = on URL-bar hover and focus, 1 = hover only on the bookmark
-                                    star or the shield.). *Ignored while --uc-hide-urlbar-buttons is 1. */
   --ut-hide-pip-button: 1;          /* Hide the picture-in-picture button in the URL bar. The video has its own button.
                                     this one stays visible for as long as a video plays. 0 = leave it. */
 
@@ -110,7 +104,6 @@
     /* -- Context Menu -- */
       --uc-show-context-splitview: 1; /* "Open Link in Split View" (0 = hidden, 1 = visible) */
   
-  --uc-container-line-top: 1;       /* Container tab indicator line (0 = bottom edge, 1 = top) */
   --uc-show-loading-progress: 1;    /* Tab loading progress bar (1 = show, 0 = hide) */
   --ut-tab-radius: 6px;             /* Top corners of tabs. 8px is WinUI's, but Firefox renders it rounder */
   --ut-tab-top-gap: 2px;            /* Gap above the tabs; they run flush to the bottom of the bar */
@@ -179,7 +172,6 @@
   /* ========================================================================
      ADVANCED (leave alone unless you know why)
      ======================================================================== */
-  --uc-hide-nav-buttons: 0;     /* Remove Nav buttons for mouse button and shortcut users (1 = hide, 0 = show) */
   
   --uc-hide-urlbar-buttons: 0;  /* Fully hide shield (tracking protection), and star (reader mode, translations...)
                                 so they can't be misclicked aiming for the URL bar 
@@ -220,5 +212,6 @@
     --uc-color-text:    var(--uc-light-color-text);
     --uc-color-hover:   var(--uc-light-color-hover);
     --uc-tab-hover-text: var(--uc-light-tab-hover-text);
+    --ut-puzzle-color: var(--uc-light-color-accent);  /* the dark accent reads fine on light, no need for the hover colour */
   }
 }

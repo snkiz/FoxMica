@@ -1,0 +1,14 @@
+/* ==========================================================================
+   LIGHT-MODE TOOLBAR ICONS: full strength.
+   Firefox's token for toolbar icons is light-dark(currentColor at 69%, currentColor): in light mode the icons are
+   drawn 31% see-through (toolkit tokens-shared.css). Over Mica that lets the backdrop tint them, so they came out
+   pale and purple-ish (the VPN button showed it most). Here they take the palette text colour at full strength.
+   Dark mode is untouched (the token is already full strength there).
+   ========================================================================== */
+
+@media (prefers-color-scheme: light) {
+  :root:not([lwtheme]) :is(#nav-bar, #TabsToolbar, #PersonalToolbar, #toolbar-menubar) {
+    --toolbarbutton-icon-fill: var(--uc-color-text) !important;
+    color: var(--uc-color-text) !important;
+  }
+}

@@ -1,6 +1,6 @@
 # CLAUDE.md: start here
 
-Read this file first in every new chat, then read `TODO.md`. These two files are
+Read this file first in every new chat, then the open issues and milestones on GitHub. This file and the issues are
 the project's memory. Chats come and go; these files don't.
 **If the files and your memory disagree, the files win.**
 
@@ -18,14 +18,33 @@ Why: I don't trust Claude's output by default. Anything with my name on it is my
 responsibility, even when Claude is the one who got it wrong. I'm here to learn and
 get things done, not to have Claude do it for me (boilerplate aside).
 
+## Tracking work: issues, labels and milestones
+
+Work is tracked as GitHub issues on snkiz/FoxMica, one issue per chunk of work, with labels and a milestone. Check the
+live lists on GitHub before sorting; this list can fall behind.
+
+- Labels: kind (`bug`, `enhancement`, `documentation`, `accessibility`, `Idea`), area (`Tabs`, `Mica+` for StockMica+,
+  `OtherOS` for Linux/GTK and macOS, `Upstream` for FoxOne, Wintego or Mozilla), and triage (`question`, `help wanted`,
+  `Useability`, `duplicate`, `invalid`, `wontfix`).
+- Milestones come in two kinds. **Buckets** hold related work with no deadline: `Latter` (unsorted ideas and small
+  bugs), `Theme/OS aware palette`, `GTK issues`. **Next-n** is what the next release gets: from now on these are named
+  `next-1`, `next-2` and so on (as in the Magrathea project), and issues are moved into one from their bucket.
+  `1.1 Refactor A` and `1.1 Refactor B` keep their names because they were made before this rule: A is the 1.1.4
+  release (build on FoxOne 4.1.4, dead settings and redundant patches out, the light palette), B is the long tail
+  (CI, style pass, option trims, docs and wiki, README and screenshots, release checklist, the FirefoxCSS-Store listing).
+- Version rule: FoxMica's version tracks FoxOne's (FoxOne 4.1.4 -> FoxMica 1.1.4). A FoxMica-only release with no FoxOne
+  release to ride on adds an extra point (1.1.4.1).
+- `TODO.md` is retired: its open items moved to issues on 2026-12-15 (#47 to #77, plus the older open ones). Old chats
+  say `tdN`; the issue body names the td number it came from. Never write a bare number: `tdN` or `#N`.
+
 ## What this is
 
 **FoxMica** (named 2026-10-04; was "FF-mica"): a Firefox theme for Windows 11. It puts the real Mica backdrop behind
 FoxOne's one-line UI (tabs and URL bar in one row), with Windows 11 Explorer-style
 tabs. Repo: https://github.com/snkiz/FoxMica (public, MIT). Local: Documents\GitHub\FoxMica.
 
-- Built on FoxOne by Firnschnee (vendored unmodified, currently 4.0.2+pr83: his fork's branch `83-sidebar-hover`, i.e.
-  FoxOne main plus the flyout fix, not a release). Never tag FoxMica on it; put a real release in `vendor/VERSION` first
+- Built on FoxOne by Firnschnee (vendored unmodified; `vendor/VERSION` says which release, or a pre-release copy
+  when it has a "+"). Never tag FoxMica on a pre-release copy; put a real release in `vendor/VERSION` first
   (`node scripts/pull-foxone.mjs <tag>`). `check.mjs` skips the online vendor check while the version has a "+",
   and fails a release (a FoxMica `VERSION` with no `-dev`) while it does.
 - Mica rules come from Wintego's Firefox-transparent-theme (written for FoxOne 3.5).
@@ -65,7 +84,44 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
 
 ## Where things stand (update this section at the end of every session)
 
-**Last updated:** 2026-10-28
+**Last updated:** 2026-12-15
+
+- **1.1.4 (2026-12-15, ready to tag) on FoxOne 4.1.4; `VERSION` is `1.1.4`; branch `1.1-refactor`.** Milestone
+  "1.1 Refactor A": #47 (patch 10s rebuilt for 4.1's regrouped CONFIG), #48 (dead settings out: `--uc-urlbar-icons-reveal`,
+  `--uc-container-line-top`, `--uc-hide-nav-buttons`; patches 28/32 read `--uc-hover-reveal-delay`), #49 (patch 42 kept,
+  slimmed: it gives the nav buttons a hide delay FoxOne lacks; 37 6c was already gone), #50 (patch 27 keeps its two
+  widths: FoxMica sizes buttons from the bar height on `#nav-bar`/`#TabsToolbar`, FoxOne's `-auto` reads `:root`),
+  #51 (Magrathea light palette; light puzzle colour = accent), #53 (patch 54 audio badge). New: patch 56 (light-mode
+  toolbar icons at full strength; Firefox draws them at 69%), patch 60 (FoxOne's hard-coded Gruvbox colours in the
+  sidebar, Library and edit-bookmark trees now read the palette), neutral about:blank filter. Release checklist now
+  lives in `.github/RELEASE_CHECKLIST.md`.
+- **Next (B):** issues #78-#83 filed during testing (#81 hide the URL-bar search switcher, #83 vertical-tabs puzzle
+  slip, Customize-mode chevron theory unconfirmed). Full test run once the defaults are fresh in mind; A/B patch 56
+  against Mozilla's 69%.
+- Lessons (2026-12-15): `::-moz-tree-*` rules DO read `--uc-*` variables (lime test; FoxOne's comment is wrong, upstream
+  candidate). `widget.windows.mica.toplevel-backdrop` = 2 (acrylic) is a taste toggle, better in dark mode where Mica
+  is near opaque. The Windows Sandbox is the clean test bed: the maintainer's PC runs Windhawk acrylic and an
+  always-dark hack. Design rule: no pills; squircle (follows the rounding settings) or round.
+
+- **1.0.11 (2026-11-17, tagged) on FoxOne 4.0.11; `VERSION` is `1.0.11`.** A sync release. Out of `patches/` because
+  FoxOne took them: patch 53 (private windows on ESR 153, FoxOne #97) and the vertical-tabs part of patch 48 (FoxOne's
+  own drawer, #96). Patch 48 carries Firn's fix for the dead strips between the drawer's icons (margin to 0, 2px of
+  padding on reveal). Patch 39's URL field is rebuilt on FoxOne's #98 rule: longer selectors so it outranks FoxOne's
+  grab gap, a spring before the field replaces the gap before it, and the auto margin after the field always stays
+  (Firefox caps a spring at 112px, so a spring cannot soak up the row; without the auto margin the puzzle left the
+  corner). The tabs follow `--uc-rounded` through `--ut-tab-rounded`. The entries below this one are older and partly
+  out of date (the 1.0.4 to 1.0.9 releases were never written up here); the issues and the GitHub releases are current.
+- **Branch `1.1-refactor` (2026-11-17): the move to FoxOne 4.1.** `vendor/` is Firn's `4.1-cleanup` branch
+  (`4.0.11+4.1-cleanup`, not a release). The build stops at patch 10. The list of what 4.1 removes is in #48,
+  under Now. `main` stays on 1.0.11.
+- **Upstream, 2026-11-16:** FoxOne PR #104 (issue #101): smaller badges on the collapsed vertical strip and on pinned
+  tabs, mirrored with the sidebar on the right. Open, waiting on Firn.
+- Lesson (2026-11-16): Firefox's own CSS can be read straight from each install's `browser/omni.ja` (a zip;
+  `chrome/browser/skin/classic/browser/tabbrowser/tabs.css`). Check ESR, Release, Beta and Nightly before trusting a
+  number.
+- Lesson (2026-11-16): in GitHub Desktop a changed line is two halves, the red and the green, ticked separately. A
+  commit with only the green half of a changed selector left the old line behind and broke the braces in a pushed
+  commit. Tick the whole file unless the commit is meant to be partial, and run the check on what was committed.
 
 - **0.9.1 (2026-10-21)** on FoxOne 3.9.9; `VERSION` is `0.9.1`. Three modes, picked in `userChrome.css`: **FoxOne-Mica**
   (the full theme, default), **StockMica+** (Firefox's own two rows with FoxMica's look; `micaplus-config.css`, which
@@ -124,7 +180,8 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
   themes), README fixes next release, light-system dark bar on the default theme (suspected registry tweaks and/or
   Windhawk; to test in a sandbox).
 - Lessons: a user stylesheet can't use Nova's `border-area` clip; Firefox only rereads userChrome at startup;
-  `widget.windows.mica.toplevel-backdrop` = 2 makes the strip black; a `*/` inside a header comment ends it early and
+  `widget.windows.mica.toplevel-backdrop` = 2 (acrylic) works and is the better look in dark mode (dark Mica is
+  nearly opaque); it only looked broken because Windhawk's Translucent Windows mod overrides it (2026-12-15); a `*/` inside a header comment ends it early and
   silently kills the next rule; a style query on `:root` has no ancestor container, so switches are set on
   `#navigator-toolbox` (as FoxOne does).
 - **Released 0.7 "Better together"** on FoxOne 3.9.1 (merge tracked in #33; branch `3.9.1-upstream-pull`, rebased
@@ -134,7 +191,6 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
   icon reveals; FoxOne #54, #55, #58, #59), so our 7b/7c overrides are gone. Find-bar fix and `--uc-row-height`
   landed in 3.8.8. FoxMica keeps click-to-cancel (override 7e), Forward-only hiding, and the trust-label and PiP
   switches.
-- `TODO.md` maps items to issue numbers. Items are `tdN`, issues are `#N`; never a bare number.
 - Built and hand-tested on Nightly with Nova on (the default) and off, and on ESR 153. Beta, Release and Developer
   Edition only get a look when a change touches them or he is tracking one down. Proton/old look is a dead end.
 - Daily browser is ESR 153 (updated 2026-10-28; it was ESR 140).
@@ -207,6 +263,6 @@ from ABOUT-ME.md) out of every file here, including notes and issue text.
 
 ## End of a session
 
-Before closing a chat, update "Where things stand" and `TODO.md`, then commit in
+Before closing a chat, update "Where things stand" and the issues, then commit in
 GitHub Desktop **and click Push origin** (top bar). Commit alone only saves locally.
 A new chat should be able to pick up from these files alone.

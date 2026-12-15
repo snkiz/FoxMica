@@ -1,0 +1,36 @@
+/* ==========================================================================
+   AUDIO BADGE (#53): the speaker badge in FoxMica's colours.
+   FoxMica's accent (#325c78) is too dark to read on the dark bar, so the badge uses the puzzle colour
+   (--ut-puzzle-color, the hover colour by default) the same way the puzzle icon does: it passes 3:1 in both schemes.
+   - Pinned tabs and the collapsed vertical strip: FoxOne's 12px plate, glyph in the puzzle colour, swapped on hover.
+   - Normal tabs: white plate at rest is FoxOne's and stays. On hover the plate takes the puzzle colour and hugs the
+     glyph (no padding, round) instead of FoxOne's larger accent circle.
+   ========================================================================== */
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]),
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  fill: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+}
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover,
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  background-color: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  fill: var(--uc-color-base) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-overlay:not([pinned], [sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  stroke: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  background-color: var(--ut-puzzle-color, var(--uc-color-hover)) !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Normal tabs on current Firefox: the speaker is a separate button (.tab-audio-button, a moz-button), not the
+   overlay above. Its plate is sized by --button-size-icon-small, which Firefox sets to the tab's 24px button size,
+   around a 12px glyph. These shrink the plate to the glyph plus 1px a side, so it hugs it like the pinned badge. */
+.tabbrowser-tab .tab-audio-button {
+  --button-size-icon-small: 14px !important;
+  --button-min-height-small: 14px !important;
+  --button-border-radius: 50% !important;
+}

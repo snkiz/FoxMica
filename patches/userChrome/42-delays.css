@@ -1,7 +1,8 @@
 /* ==========================================================================
    DELAYS: one pair of settings for everything that reveals and hides.
    --ut-hover-delay (450ms) and --ut-hide-delay (50ms), set in foxmica-config.css, drive the navigation buttons and
-   the bookmarks bar. FoxOne has its own variable for each of them; they are pointed at the pair here, so there is
+   the bookmarks bar. FoxOne has its own variables (since 4.1: --uc-hover-reveal-delay for both reveals and
+   --uc-dynamic-bookmarks-hide-delay); they are pointed at the pair here, so there is
    one place to change them. The bookmarks bar adds 100ms on top of the hide delay (150ms by default, the same as
    FoxOne 3.9.10), because 50ms was sometimes too short to reach the bar and it flickered.
 
@@ -11,8 +12,7 @@
    ========================================================================== */
 
 :root {
-  --uc-autohide-nav-delay: var(--ut-hover-delay, 450ms);
-  --uc-dynamic-bookmarks-hover-delay: var(--ut-hover-delay, 450ms);
+  --uc-hover-reveal-delay: var(--ut-hover-delay, 450ms);
   --uc-dynamic-bookmarks-hide-delay: calc(var(--ut-hide-delay, 50ms) + 100ms);
 }
 
