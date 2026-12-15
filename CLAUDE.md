@@ -163,7 +163,8 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
   themes), README fixes next release, light-system dark bar on the default theme (suspected registry tweaks and/or
   Windhawk; to test in a sandbox).
 - Lessons: a user stylesheet can't use Nova's `border-area` clip; Firefox only rereads userChrome at startup;
-  `widget.windows.mica.toplevel-backdrop` = 2 makes the strip black; a `*/` inside a header comment ends it early and
+  `widget.windows.mica.toplevel-backdrop` = 2 (acrylic) works and is the better look in dark mode (dark Mica is
+  nearly opaque); it only looked broken because Windhawk's Translucent Windows mod overrides it (2026-12-15); a `*/` inside a header comment ends it early and
   silently kills the next rule; a style query on `:root` has no ancestor container, so switches are set on
   `#navigator-toolbox` (as FoxOne does).
 - **Released 0.7 "Better together"** on FoxOne 3.9.1 (merge tracked in #33; branch `3.9.1-upstream-pull`, rebased

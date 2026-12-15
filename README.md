@@ -72,6 +72,7 @@ The other two modes are described above; their pages say which files they need.
 | --- | --- | --- |
 | `toolkit.legacyUserProfileCustomizations.stylesheets` | `true` | Needed. Without it Firefox ignores everything in `chrome`. |
 | `widget.windows.mica` | `true` | Needed. Turns on the Mica backdrop. |
+| `widget.windows.mica.toplevel-backdrop` | `2` | Optional, a matter of taste. Acrylic instead of Mica: more see-through, and worth it in dark mode, where Windows draws Mica nearly opaque. Tools that force window effects (such as Windhawk's Translucent Windows mod) override it. |
 | `browser.tabs.allow_transparent_browser` | `true` | Optional. Lets blank tabs show Mica too. Flaky on laptops with a discrete GPU. |
 | `browser.display.background_color` (and `.dark`) | `transparent` | Optional. Goes with the pref above. |
 | `browser.compactmode.show` | `true` | Older Firefox only. Shows the Compact option under Customize -> Density. Nightly has dropped it; density is under about:settings now. |
