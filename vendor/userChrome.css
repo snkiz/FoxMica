@@ -1,6 +1,6 @@
 /*==============================================================================================*
 
-  FoxOne 4.0.11 – A minimalistic one-line Firefox theme
+  FoxOne 4.1.4 – A minimalistic one-line Firefox theme
   Based on Cascade (https://github.com/cascadefox/cascade)
   Floating Find Bar and dynamic Bookmarks Bar by LittleFox
   (https://github.com/biglavis/LittleFox)
@@ -488,25 +488,16 @@
 
   /* URL bar. Nova renamed the field text tokens (--toolbar-field-color →
      --toolbar-field-text-color, and --toolbar-field-focus-color →
-     --toolbar-field-text-color-focus, word order flipped). FoxOne's old
-     overrides miss the new names, so the field text drifted to Nova's
-     lilac default (#e7e1f8). Pin the renamed tokens to the palette text
-     colour too (issue: URL-bar text tint under browser.nova.enabled). */
+     --toolbar-field-text-color-focus, word order flipped). Left alone, the
+     field text drifts to Nova's lilac default (#e7e1f8), so the renamed
+     tokens are pinned to the palette text colour (issue: URL-bar text tint
+     under browser.nova.enabled). --toolbar-field-color itself and
+     --toolbar-field-focus-background-color are no longer set: no supported
+     Firefox reads them, ESR 153 included. */
   --toolbar-field-background-color: var(--uc-color-base) !important;
-  --toolbar-field-color: var(--uc-color-text) !important;
   --toolbar-field-text-color: var(--uc-color-text) !important;
   --toolbar-field-focus-color: var(--uc-color-text) !important;
   --toolbar-field-text-color-focus: var(--uc-color-text) !important;
-  --toolbar-field-focus-background-color: var(--uc-color-surface) !important;
-
-  /* Popups & panels – legacy token names, pre-Nova builds only. Nova
-     retired the --arrowpanel-* family; its replacements are set per-popup
-     below (see POPUP SURFACES). Values match that block: base background
-     so panels and context menus read as one surface. */
-  --arrowpanel-background: var(--uc-color-base) !important;
-  --arrowpanel-color: var(--uc-color-text) !important;
-  --arrowpanel-border-color: var(--uc-color-surface) !important;
-  --panel-item-hover-bgcolor: var(--uc-color-hover) !important;
 
   /* Content container behind the page. Painting it base kills the white
      flash Firefox shows while a page loads or during navigation. Chrome
@@ -518,16 +509,11 @@
 /* Sidebar. Current builds paint the revamped sidebar panel (#sidebar,
    sidebar.css under sidebar.revamp) with --sidebar-background-color,
    whose dark default is rgb(28 27 34) - a blue-grey that ignores the
-   FoxOne palette. The --lwt-* names below are only consumed when a theme
-   extension sets them, so pin the real tokens too. Private windows keep
-   it, like popups and dialogs (see the header above). */
+   FoxOne palette. Private windows keep it, like popups and dialogs (see
+   the header above). */
 :root:is(:not([lwtheme]), [privatebrowsingmode]) {
   --sidebar-background-color: var(--uc-color-base) !important;
   --sidebar-text-color: var(--uc-color-text) !important;
-  --lwt-sidebar-background-color: var(--uc-color-base) !important;
-  --lwt-sidebar-text-color: var(--uc-color-text) !important;
-  --lwt-sidebar-border-color: var(--uc-color-surface) !important;
-  --sidebar-highlight-background-color: var(--uc-color-hover) !important;
 }
 
 /* ----------------------------------------------------------------------
@@ -790,8 +776,8 @@ menupopup :is(menuitem, menu)[_moz-menuactive][disabled] {
 }
 
 /* Accent & identity – always applied, including under a dynamic theme, so
-   FoxOne stays recognisable: the selected-tab line/text, focus ring, the
-   attention icon fill, and the deliberate transparent tab-hover (issue #16). */
+   FoxOne stays recognisable: the selected-tab line/text, the attention icon
+   fill, and the deliberate transparent tab-hover (issue #16). */
 :root {
   --lwt-tab-line-color: var(--uc-color-accent) !important;
   --tab-selected-textcolor: var(--uc-color-accent) !important;
@@ -802,12 +788,9 @@ menupopup :is(menuitem, menu)[_moz-menuactive][disabled] {
   --tab-text-color-hover: var(--uc-tab-hover-text) !important;
   /* Kill native grey hover background – hover is a title-colour cue (issue #16).
      Nova renamed the token to --tab-background-color-hover (word order
-     flipped, tab.tokens.css); override both names. */
-  --tab-hover-background-color: transparent !important;
+     flipped, tab.tokens.css). */
   --tab-background-color-hover: transparent !important;
-  --lwt-toolbarbutton-icon-fill-attention: var(--uc-color-accent) !important;
   --toolbarbutton-icon-fill-attention: var(--uc-color-accent) !important;
-  --toolbar-field-focus-border-color: var(--uc-color-accent) !important;
 }
 
 /* Toolbox background – forced to base only when no dynamic theme is active;
@@ -891,8 +874,7 @@ menupopup :is(menuitem, menu)[_moz-menuactive][disabled] {
 /* Nova paints the URL field fill on .urlbar-input-container (the legacy
    .urlbar-background is transparent), so back the variable override above with
    a direct paint of the element to the frame tone. */
-:root[lwtheme] .urlbar-input-container,
-:root[lwtheme] #urlbar-input-container {
+:root[lwtheme] .urlbar-input-container {
   background-color: var(--lwt-accent-color) !important;
 }
 
@@ -984,7 +966,6 @@ menupopup :is(menuitem, menu)[_moz-menuactive][disabled] {
 #TabsToolbar,
 #navigator-toolbox,
 #sidebar-box,
-#sidebar-main,
 sidebar-main,
 #sidebar,
 #nav-bar {
@@ -997,7 +978,6 @@ sidebar-main,
 #PersonalToolbar,
 #navigator-toolbox,
 #sidebar-box,
-#sidebar-main,
 sidebar-main,
 #sidebar,
 #nav-bar {
@@ -1008,12 +988,8 @@ sidebar-main,
   display: none !important;
 }
 
-/* fix Shield Icon padding – Nova moved urlbar-input-container from id to
-   class, so match both. */
-#urlbar-input-container[pageproxystate="valid"]
-  > #tracking-protection-icon-container
-  > #tracking-protection-icon-box
-  > #tracking-protection-icon,
+/* fix Shield Icon padding. Nova moved urlbar-input-container from id to
+   class. */
 .urlbar-input-container[pageproxystate="valid"]
   > #tracking-protection-icon-container
   > #tracking-protection-icon-box
@@ -1066,6 +1042,11 @@ sidebar-main,
 #TabsToolbar { order: 2; }
 #nav-bar { order: 3; }
 
+/* The 6px block padding comes on top of the bookmarks' own
+   (--bookmark-block-padding) and is deliberate: the bar still stays lower
+   than the nav bar at every density. 0 and 2px were tried for 4.1 (#73) and
+   read as cramped. The dynamic bar below mirrors the value, and
+   --uc-bookmarks-bar-height counts it, so change all three together. */
 #PersonalToolbar {
   padding: 6px !important;
   order: 4;
@@ -1313,7 +1294,10 @@ sidebar-main,
      still holds the typed text. While the edit is live the [open] guard
      hides the bar anyway. Navigating restores "valid" and the normal
      fade-out takes over. Nova moved urlbar-input-container from id to
-     class, so match both (same dance as the shield-icon fix further up). */
+     class. The id branch matches nothing on any supported Firefox, but it
+     stays: :has() ranks by its strongest argument, so dropping the id would
+     put this rule one id lower against the other #PersonalToolbar rules.
+     The same holds for the find bar's copy of this condition (FINDBAR). */
   @container style(--uc-dynamic-bookmarks-newtab: 1) {
     #navigator-toolbox:not(:has(#urlbar[open])):has(
       #urlbar-input-container[pageproxystate="invalid"],
@@ -1459,11 +1443,6 @@ sidebar-main,
   contain: inline-size !important;
 }
 
-#titlebar {
-  width: calc(100vw - var(--uc-urlbar-min-width) - 1px);
-  transition: width 0.25s ease !important;
-}
-
 #TabsToolbar {
   width: 100%;
 }
@@ -1479,6 +1458,20 @@ sidebar-main,
 #tabbrowser-tabs:not([orient="vertical"]) {
   max-width: calc(100% - var(--uc-hamburger-width) - var(--uc-drag-space)
                   - var(--uc-extensions-button-width) * var(--uc-extensions-button-right)) !important;
+  margin-inline-end: var(--uc-drag-space) !important;
+}
+/* Overflow: Firefox hides the + inside the strip and shows the toolbar's
+   #new-tab-button after it instead (tabs.css, [hasadjacentnewtabbutton]).
+   The drag space then sat between the tabs and the +, which floated off
+   toward the fixed buttons. While that swap is on, the + carries the drag
+   space behind it, so the order stays [tabs][+][drag] as before the overflow.
+   The clearance rules in the tab bar's extension section add
+   --uc-newtab-trail to whatever margin they give the +. (#107) */
+:root:not([customizing]) #tabbrowser-tabs:not([orient="vertical"])[overflow][hasadjacentnewtabbutton] {
+  margin-inline-end: 0 !important;
+}
+:where(:root:not([customizing]) #tabbrowser-tabs:not([orient="vertical"])[overflow][hasadjacentnewtabbutton]) + #new-tab-button {
+  --uc-newtab-trail: var(--uc-drag-space);
   margin-inline-end: var(--uc-drag-space) !important;
 }
 
@@ -1499,19 +1492,12 @@ sidebar-main,
     width: 100%;
   }
 }
-#navigator-toolbox:has(.urlbarView:popover-open, #urlbar[open]) #titlebar {
-  width: calc(100vw - var(--uc-urlbar-max-width) - 1px);
-}
 
 /* Vertical tabs – toolbar layout override.
    Tabs live in the sidebar, so the toolbar only holds URL bar + buttons.
    Uses :has() to detect vertical mode reliably in userChrome.css. */
 :root:has(#tabbrowser-tabs[orient="vertical"]) #nav-bar {
   flex: 1 !important;
-  width: auto !important;
-}
-
-:root:has(#tabbrowser-tabs[orient="vertical"]) #titlebar {
   width: auto !important;
 }
 
@@ -1607,10 +1593,14 @@ sidebar-main,
 /* Nova frames every .chrome-block container (toolbox, sidebar, content) with
    a 4px margin and an 8px radius (--chrome-block-radius), letting the window
    background show through as a border and leaving panels floating inset.
-   #navigator-toolbox, #sidebar-main and others all carry class="chrome-block".
-   FoxOne is edge-to-edge, so flatten them all at the source. Side effects:
-   removes the toolbox 4px top margin (realigns #PanelUI-button, fixed top:0),
-   the sidebar side gaps, and the AI-panel height/strip mismatch. */
+   #navigator-toolbox, #sidebar-container and #sidebar-box carry
+   class="chrome-block". FoxOne is edge-to-edge, so flatten them all at the
+   source. Side effects: removes the toolbox 4px top margin (realigns
+   #PanelUI-button, fixed top:0), the sidebar side gaps, and the AI-panel
+   height/strip mismatch.
+   ESR 153 only. By Firefox 160 the class and --chrome-block-radius are gone,
+   so no .chrome-block selector in this file matches there. They can all go
+   once ESR 153 is retired. */
 .chrome-block {
   margin-inline: 0 !important;
   margin-bottom: 0 !important;
@@ -1675,7 +1665,6 @@ sidebar-main,
 }
 
 #browser,
-#appcontent,
 #tabbrowser-tabbox,
 /* Nova frames .browserContainer with a FULL 1px border (all four edges),
    not just a top separator: border-top pushed the content 1px below the
@@ -1703,8 +1692,6 @@ sidebar-main,
 
 #urlbar,
 #urlbar *,
-#urlbar-background,
-#urlbar-input-container,
 #urlbar-container {
   border-radius: 0 !important;
 }
@@ -1715,8 +1702,7 @@ sidebar-main,
    hover, icon chips and result buttons are all transparent under FoxOne, so
    their corners are invisible either way, and an 8px radius on a 16px icon
    chip would only look wrong. Descendant selectors because `#urlbar *`
-   carries an id and out-specifies a bare class; legacy id and Nova class are
-   both covered, same pairing as the colour rules further down.
+   carries an id and out-specifies a bare class.
 
    Exactly ONE box per state, never both. .urlbar-background and
    .urlbar-input-container are stacked, both painted, and not the same height:
@@ -1732,14 +1718,12 @@ sidebar-main,
    the bar like a sheet and rounds only where it meets the page; at rest the
    field is toolbar-on-toolbar, so the missing top radius is invisible there
    either way. */
-#urlbar #urlbar-background,
 #urlbar .urlbar-background {
   border-radius: 0 0 var(--uc-radius-surface) var(--uc-radius-surface) !important;
 }
 
 /* Under a dynamic theme the fill moves to .urlbar-input-container (see
    DYNAMIC-THEME COMPAT), so the radius follows it – and only there. */
-:root[lwtheme] #urlbar #urlbar-input-container,
 :root[lwtheme] #urlbar .urlbar-input-container {
   border-radius: var(--uc-radius-surface) !important;
 }
@@ -1758,9 +1742,8 @@ sidebar-main,
 /* Nova rebuilt the urlbar as <moz-urlbar> and moved its internals from
    id to class (.urlbar-background, .urlbar-input-container). The new
    .urlbar-input-container carries a 1px deemphasized border
-   (urlbar-searchbar.css). Reset both the legacy id and the Nova classes
-   so the field keeps blending into the toolbar across channels. */
-#urlbar-background,
+   (urlbar-searchbar.css). Reset the border on both classes so the field
+   keeps blending into the toolbar. */
 .urlbar-background,
 .urlbar-input-container {
   border: none !important;
@@ -1769,16 +1752,13 @@ sidebar-main,
 /* [focused] is a boolean attribute: Firefox 157 sets it via
    toggleAttribute("focused", true), i.e. with an empty value, so every
    [focused="true"] selector in this file silently stopped matching (#52). */
-#urlbar[focused] > #urlbar-background,
 #urlbar[focused] > .urlbar-background,
-#urlbar:not([open]) > #urlbar-background,
 #urlbar:not([open]) > .urlbar-background {
   /* The field tone (issue #28): --uc-color-base normally, --lwt-accent-color
      under a dynamic theme, both resolved via --toolbar-field-background-color. */
   background: var(--toolbar-field-background-color) !important;
 }
 
-#urlbar[open] > #urlbar-background,
 #urlbar[open] > .urlbar-background {
   background: var(--toolbar-field-background-color) !important;
   /* Nova ships the open results panel without the border/shadow that used
@@ -1872,11 +1852,9 @@ sidebar-main,
   --urlbarView-result-button-background-opacity: 0 !important;
   --urlbarView-action-button-background-color: transparent !important;
   --urlbarView-action-button-hover-background-color: transparent !important;
-  --urlbarView-hover-background: transparent !important;
   /* Nova renamed the row-hover token (lowercase "view", urlbar/tokens.css)
-     and paints it on the row itself, not the row-inner; the camelCase one
-     above is the dead Proton name. Selected counterpart included so both
-     states rely on accent text alone. */
+     and paints it on the row itself, not the row-inner. Selected counterpart
+     included so both states rely on accent text alone. */
   --urlbarview-background-color-hover: transparent !important;
   --urlbarview-background-color-selected: transparent !important;
 }
@@ -1890,7 +1868,6 @@ sidebar-main,
 .urlbarView-button-result-menu,
 .urlbarView-button-result-menu:hover,
 .urlbarView-button-result-menu:active,
-.urlbarView-row-button-menu,
 .urlbarView-row[selected] :is(.urlbarView-row-buttons, .urlbarView-button-menu, .urlbarView-button-result-menu),
 .urlbarView-row:hover :is(.urlbarView-row-buttons, .urlbarView-button-menu, .urlbarView-button-result-menu) {
   background-color: transparent !important;
@@ -1922,8 +1899,7 @@ sidebar-main,
   fill: var(--uc-color-accent) !important;
 }
 
-.urlbar-icon,
-#urlbar-go-button {
+.urlbar-icon {
   margin: auto;
 }
 
@@ -1983,7 +1959,6 @@ sidebar-main,
    native hover/active background so colour alone signals the interaction. */
 #nav-bar .toolbarbutton-1 {
   --toolbarbutton-hover-background: transparent !important;
-  --toolbarbutton-active-background: transparent !important;
 }
 /* The variable above does not cover every channel, so also clear the chip
    directly on the icon/badge-stack in the hover and active/open states. */
@@ -1997,14 +1972,13 @@ sidebar-main,
   --toolbarbutton-icon-fill: var(--uc-tab-hover-text) !important;
 }
 #nav-bar .toolbarbutton-1:is(:active, [open]) {
-  --toolbarbutton-icon-fill: var(--tab-selected-textcolor, #fabd2f) !important;
+  --toolbarbutton-icon-fill: var(--tab-selected-textcolor) !important;
 }
 
 /* The new-tab "+" lives in the tab strip, not #nav-bar, so the rules above
    miss it. Same fill model and background clear, scoped to its two ids. */
 :is(#tabs-newtab-button, #new-tab-button) {
   --toolbarbutton-hover-background: transparent !important;
-  --toolbarbutton-active-background: transparent !important;
 }
 :is(#tabs-newtab-button, #new-tab-button):is(:hover, :active, [open]) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   background-color: transparent !important;
@@ -2013,7 +1987,7 @@ sidebar-main,
   --toolbarbutton-icon-fill: var(--uc-tab-hover-text) !important;
 }
 :is(#tabs-newtab-button, #new-tab-button):is(:active, [open]) {
-  --toolbarbutton-icon-fill: var(--tab-selected-textcolor, #fabd2f) !important;
+  --toolbarbutton-icon-fill: var(--tab-selected-textcolor) !important;
 }
 
 /* Bookmarks-bar overflow chevron (">>"): lives in #PersonalToolbar, so the
@@ -2023,7 +1997,6 @@ sidebar-main,
    outright, dimmed toward base at rest); hover lifts it to full accent. */
 #PlacesChevron {
   --toolbarbutton-hover-background: transparent !important;
-  --toolbarbutton-active-background: transparent !important;
   --toolbarbutton-icon-fill: color-mix(in srgb, var(--uc-color-accent) 65%, var(--uc-color-base)) !important;
 }
 #PlacesChevron:is(:hover, :active, [open]) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
@@ -2051,7 +2024,7 @@ sidebar-main,
   box-shadow: inset 0 0 0 1px var(--uc-tab-hover-text) !important;
 }
 .unified-extensions-item .unified-extensions-item-action-button.toolbarbutton-1:is(:active, [open]) > .toolbarbutton-badge-stack {
-  box-shadow: inset 0 0 0 1px var(--tab-selected-textcolor, #fabd2f) !important;
+  box-shadow: inset 0 0 0 1px var(--tab-selected-textcolor) !important;
 }
 
 /* urlbar action icons: shield, site-settings, page actions, reader,
@@ -2076,7 +2049,7 @@ sidebar-main,
 }
 #urlbar .urlbar-icon:not(#star-button):is(:active, [open]),
 #urlbar .urlbar-page-action:is(:active, [open]) .urlbar-icon {
-  fill: var(--tab-selected-textcolor, #fabd2f) !important;
+  fill: var(--tab-selected-textcolor) !important;
 }
 
 /* Shield (tracking protection) and the site-info/settings icon use their own
@@ -2096,8 +2069,8 @@ sidebar-main,
 #trust-icon-container:is(:active, [open]) #trust-icon,
 #urlbar .identity-box-button:is(:active, [open]),
 #urlbar #notification-popup-box:is(:active, [open]) .notification-anchor-icon {
-  fill: var(--tab-selected-textcolor, #fabd2f) !important;
-  color: var(--tab-selected-textcolor, #fabd2f) !important;
+  fill: var(--tab-selected-textcolor) !important;
+  color: var(--tab-selected-textcolor) !important;
 }
 
 
@@ -2112,7 +2085,6 @@ sidebar-main,
    ========================================================================== */
 #PersonalToolbar .bookmark-item {
   --toolbarbutton-hover-background: transparent !important;
-  --toolbarbutton-active-background: transparent !important;
 }
 #PersonalToolbar .bookmark-item:hover {
   background-color: transparent !important;
@@ -2120,7 +2092,7 @@ sidebar-main,
 }
 #PersonalToolbar .bookmark-item:is(:active, [open]) {
   background-color: transparent !important;
-  color: var(--tab-selected-textcolor, #fabd2f) !important;
+  color: var(--tab-selected-textcolor) !important;
 }
 
 
@@ -2150,8 +2122,8 @@ sidebar-main,
   left: 10px !important;
   right: 10px !important;
   height: 1px !important;
-  background: var(--tab-selected-textcolor, #fabd2f) !important;
-  box-shadow: 0 1px 10px 1px var(--tab-selected-textcolor, #fabd2f) !important;
+  background: var(--tab-selected-textcolor) !important;
+  box-shadow: 0 1px 10px 1px var(--tab-selected-textcolor) !important;
   transform-origin: left !important;
   transform: scaleX(0);
   opacity: 0 !important;
@@ -2166,10 +2138,13 @@ sidebar-main,
   animation: uc-progress 2.5s cubic-bezier(0.2, 0.6, 0.4, 1) forwards !important;
 }
 
-/* Inactive busy tabs – white to match tab text color */
+/* Inactive busy tabs – the tab text colour. FoxOne sets --toolbar-color only
+   without a theme, and Firefox no longer defines it at all (checked on 160).
+   Under a theme (private windows included) Firefox puts the theme's text
+   colour in --toolbar-text-color, so fall back to that, not to white. */
 .tabbrowser-tab[busy]:not([selected], [pinned], :where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) *)) .tab-background::before {
-  background: var(--toolbar-color, #FFFFFF) !important;
-  box-shadow: 0 1px 10px 1px var(--toolbar-color, #FFFFFF) !important;
+  background: var(--toolbar-color, var(--toolbar-text-color)) !important;
+  box-shadow: 0 1px 10px 1px var(--toolbar-color, var(--toolbar-text-color)) !important;
 }
 
 /* Top glow – busy tabs (pinned excluded: their ::after is the indicator) */
@@ -2181,18 +2156,18 @@ sidebar-main,
   left: 10px !important;
   right: 10px !important;
   height: 1px !important;
-  background: var(--tab-selected-textcolor, #fabd2f) !important;
-  box-shadow: 0 1px 10px 1px var(--tab-selected-textcolor, #fabd2f) !important;
+  background: var(--tab-selected-textcolor) !important;
+  box-shadow: 0 1px 10px 1px var(--tab-selected-textcolor) !important;
   transform-origin: left !important;
   opacity: var(--uc-show-loading-progress) !important;
   animation: uc-progress 2.5s cubic-bezier(0.2, 0.6, 0.4, 1) forwards !important;
   pointer-events: none !important;
 }
 
-/* Top glow – inactive tabs use white */
+/* Top glow – inactive tabs use the tab text colour, as above */
 .tabbrowser-tab[busy]:not([selected], [pinned], :where(#tabbrowser-tabs[orient="vertical"]:not([expanded]) *)) .tab-background::after {
-  background: var(--toolbar-color, #FFFFFF) !important;
-  box-shadow: 0 1px 10px 1px var(--toolbar-color, #FFFFFF) !important;
+  background: var(--toolbar-color, var(--toolbar-text-color)) !important;
+  box-shadow: 0 1px 10px 1px var(--toolbar-color, var(--toolbar-text-color)) !important;
 }
 
 @keyframes uc-progress {
@@ -2243,17 +2218,12 @@ sidebar-main,
   padding: 0 !important;
 }
 
-/* square corners on all browser surfaces (Win 2000 vibe).
-   --browser-area-border-radius is the official knob (FF 138+).
-   Selectors below are a safety net in case Firefox bypasses the var. */
-:root {
-  --browser-area-border-radius: 0 !important;
-}
-
+/* square corners on all browser surfaces (Win 2000 vibe). The former knob,
+   --browser-area-border-radius (FF 138+), is gone from every supported
+   Firefox, so the selectors do the work. */
 .browserStack,
 #tabbrowser-tabbox,
 #sidebar-box,
-#sidebar-main,
 sidebar-main,
 .sidebar-panel,
 .sidebar-browser-stack,
@@ -2558,7 +2528,6 @@ sidebar-main {
 /* AI chatbot chrome – everything but the chat iframe lives inside
    chrome://browser/content/genai/chat.html, not browser.xhtml.
    #header = provider dropdown + settings/close buttons
-   #message-container = permission/error notifications (hidden = silent)
    #summarize-btn-container = "Seite zusammenfassen" strip
    #footer = wrapper around the summarize strip and the chatbot promo (158+).
      It carries a 1px border-top (var(--border-color)), so with only its
@@ -2566,7 +2535,6 @@ sidebar-main {
      ESR 153 has no #footer and puts that border on the summarize strip. */
 @-moz-document url-prefix(chrome://browser/content/genai/) {
   #header,
-  #message-container,
   #summarize-btn-container,
   #footer {
     display: none !important;
@@ -2759,7 +2727,6 @@ sidebar-main {
 }
 
 #pageActionButton { display: none !important; }
-#urlbar-go-button { display: none !important; }
 
 /* Context menu: "Open Link in Split View" (toggle in CONFIG). Hidden by
    default, restored via style query at 1. The old none/-moz-box toggle broke
@@ -3004,9 +2971,6 @@ sidebar-main {
 /* Hide private browsing indicator */
 .private-browsing-indicator-with-label { display: none !important; }
 
-/* Hide secondary tab label (e.g. playing indicator text) */
-.tab-secondary-label { display: none !important; }
-
 /* Hide vertical tabs new tab button */
 #vertical-tabs-newtab-button { display: none !important; }
 
@@ -3165,10 +3129,15 @@ sidebar-main {
   margin-inline-start: auto !important;
 }
 /* The last visible item gets the hamburger clearance. That's the extension
-   cluster, unless a flexible spacer has pushed a button there instead.
-   :where() lets the #13 rules take the clearance back while the icons are collapsed. */
-#TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))) {
-  margin-inline-end: var(--uc-hamburger-width) !important;
+   cluster, unless a flexible spacer has pushed a button there instead, or a
+   spring, spacer or separator is the last thing in the bar. Those are not
+   toolbarbuttons, so without them in the list nothing held the clearance and
+   the button before them slid under the fixed buttons. (#107)
+   :where() lets the #13 rules take the clearance back while the icons are collapsed.
+   --uc-newtab-trail is the drag space the toolbar + carries on overflow (see
+   the tab strip section), 0 everywhere else. */
+#TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))) {
+  margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-newtab-trail, 0px)) !important;
 }
 
 /* Private windows: Firefox puts a mask toolbarbutton at the end of #TabsToolbar,
@@ -3180,8 +3149,16 @@ sidebar-main {
 #TabsToolbar .private-browsing-indicator-button {
   margin-inline-end: var(--uc-hamburger-width) !important;
 }
-:root[privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))) {
-  margin-inline-end: 0 !important;
+:root[privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button) #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))) {
+  margin-inline-end: var(--uc-newtab-trail, 0px) !important;
+}
+
+/* Firefox gives a flexible space min-width 28px (toolbarbuttons.css). In the
+   tab bar that gap stayed between the + and the fixed buttons once the tabs
+   overflowed and squeezed the spring to its minimum. The spring may shrink
+   to nothing here: it only fills free space, the tabs need every pixel. (#107) */
+#TabsToolbar-customization-target > toolbarspring {
+  min-width: 0 !important;
 }
 
 /* Customize mode wraps every item in a toolbarpaletteitem, so none of the
@@ -3218,15 +3195,19 @@ sidebar-main {
   /* A button right before the collapsed cluster, pushed to the edge by a
      flexible space, would slide under the hamburger once the cluster folds
      to zero. It takes over the clearance while collapsed and hands it back
-     on reveal, when the cluster's padding carries it again. Private windows
+     on reveal, when the cluster's padding carries it again. The same goes
+     for a spring, spacer or separator right before the cluster: with
+     [+][spring][cluster] nothing held the clearance, and once the tabs
+     overflowed and the spring shrank to its minimum, the toolbar's new-tab
+     button slid under the puzzle (#107). Private windows
      with the mask are left out: the mask holds the clearance there (ESR 153
      has none and is treated like a normal window, #97). The transition sits
      in its own low-specificity rule so the reduced-motion block still wins. */
-  #TabsToolbar-customization-target > toolbarbutton:where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
+  #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
     transition: margin-inline-end 0.2s ease !important;
   }
-  :root:where(:not([privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button))) #TabsToolbar-customization-target > toolbarbutton:where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
-    margin-inline-end: var(--uc-hamburger-width) !important;
+  :root:where(:not([privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button))) #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
+    margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-newtab-trail, 0px)) !important;
   }
 
   /* Reveal: hovering the hamburger, an extension item itself (the bridge), or
@@ -3281,8 +3262,8 @@ sidebar-main {
     :has(#TabsToolbar-customization-target > toolbaritem:hover):where(:not(:has(#TabsToolbar-customization-target > toolbaritem:hover ~ :not(toolbaritem, #alltabs-button, [hidden])))),
     :has(#TabsToolbar-customization-target > toolbaritem [open]),
     :has(#TabsToolbar .private-browsing-indicator-button:hover)
-  ) #TabsToolbar-customization-target > toolbarbutton:where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
-    margin-inline-end: 0 !important;
+  ) #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
+    margin-inline-end: var(--uc-newtab-trail, 0px) !important;
   }
 }
 
@@ -3326,9 +3307,9 @@ sidebar-main {
   /* The last visible item and the private-window mask now clear two fixed
      buttons instead of one. The private-window zeroing of that item's margin
      above outranks this by specificity, so it keeps working. */
-  #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))),
+  #TabsToolbar-customization-target > :is(toolbarbutton, toolbaritem, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:not(:has(~ :not(#alltabs-button, [hidden])))),
   #TabsToolbar .private-browsing-indicator-button {
-    margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-extensions-button-width)) !important;
+    margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-extensions-button-width) + var(--uc-newtab-trail, 0px)) !important;
   }
 
   /* Hover-reveal (#13) with the puzzle in between: the collapsed cluster
@@ -3342,8 +3323,8 @@ sidebar-main {
     }
     /* The button before the collapsed cluster clears both fixed buttons,
        and drops it on reveal, the puzzle's hover included. */
-    :root:where(:not([privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button))) #TabsToolbar-customization-target > toolbarbutton:where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
-      margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-extensions-button-width)) !important;
+    :root:where(:not([privatebrowsingmode]:has(#TabsToolbar .private-browsing-indicator-button))) #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
+      margin-inline-end: calc(var(--uc-hamburger-width) + var(--uc-extensions-button-width) + var(--uc-newtab-trail, 0px)) !important;
     }
     :root:is(
       :has(#PanelUI-button:hover),
@@ -3351,8 +3332,8 @@ sidebar-main {
       :has(#TabsToolbar-customization-target > toolbaritem:hover):where(:not(:has(#TabsToolbar-customization-target > toolbaritem:hover ~ :not(toolbaritem, #alltabs-button, [hidden])))),
       :has(#TabsToolbar-customization-target > toolbaritem [open]),
       :has(#TabsToolbar .private-browsing-indicator-button:hover)
-    ) #TabsToolbar-customization-target > toolbarbutton:where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
-      margin-inline-end: 0 !important;
+    ) #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:not(#alltabs-button, [hidden])):where(:has(~ toolbaritem:not([hidden]))):where(:not(:has(~ :not(toolbaritem, #alltabs-button, [hidden])))) {
+      margin-inline-end: var(--uc-newtab-trail, 0px) !important;
     }
     :root:is(
       :has(#PanelUI-button:hover),
@@ -3448,13 +3429,6 @@ sidebar-main {
    TABS
    ========================================================================== */
 
-/* remove gap after pinned tabs */
-#tabbrowser-tabs[haspinnedtabs]:not([positionpinnedtabs])
-  > #tabbrowser-arrowscrollbox
-  > .tabbrowser-tab:nth-child(1 of :not([pinned], [hidden])) {
-  margin-inline-start: 0 !important;
-}
-
 /* remove tab shadow */
 .tabbrowser-tab > .tab-stack > .tab-background {
   box-shadow: none !important;
@@ -3549,7 +3523,95 @@ sidebar-main {
   color: var(--uc-tab-hover-text) !important;
 }
 :where(#tabbrowser-tabs:not([orient="vertical"]:not([expanded]))) .tabbrowser-tab:not([pinned]) .tab-close-button:hover:active {
-  color: var(--tab-selected-textcolor, #fabd2f) !important;
+  color: var(--tab-selected-textcolor) !important;
+}
+
+/* Collapsed vertical strip: Nova's X is a badge on the tab's top corner,
+   a circle of 15px with 3.5px padding on ESR 153 and 16px with 2px on
+   Nova (an 8px and a 12px glyph). On a strip about 48px wide that leaves
+   little tab to click, so it is 12px with 2px padding, an 8px glyph on
+   every build. The corner follows the rounding switch, square by default
+   and 2px with rounding on, like the horizontal X. (#101) */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+  width: 12px !important;
+  height: 12px !important;
+  padding: 2px !important;
+  border-radius: calc(var(--uc-radius-row) / 2) !important;
+}
+/* Firefox pins the badge to the tab's start edge whichever side the
+   sidebar is on, so on the right it hangs over the page. Mirror it to
+   the end edge there. Nightly sets sidebar-positionend on the root, ESR
+   153 and Beta only on the sidebar container. (#101) */
+:root:is([sidebar-positionend], :has(#sidebar-container[sidebar-positionend]))
+  #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-close-button {
+  inset-inline-start: auto !important;
+  inset-inline-end: 2px !important;
+}
+
+/* Tab note badge, wherever Firefox shows it on the favicon: every tab on
+   the collapsed vertical strip, and pinned tabs on any strip. It is a 12px
+   icon with 2px padding on a round plate. The icon is too light to stand
+   on a favicon without the plate, so the plate stays but hugs the icon:
+   no padding, and a 4px corner instead of the circle. That follows three
+   of the icon's corners; the fourth is the note's folded corner. The
+   radius is fixed, it does not follow the rounding switch. The plate is
+   the base colour, like the audio badge, so it follows the palette;
+   Firefox paints it with layered images, which the shorthand clears.
+   (#101) */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-note-icon-overlay,
+#tabbrowser-tabs .tabbrowser-tab[pinned] .tab-note-icon-overlay {
+  padding: 0 !important;
+  border-radius: 4px !important;
+  background: var(--uc-color-base) !important;
+}
+/* Vertical strip with the sidebar on the right: the note badge moves to
+   the favicon's other bottom corner, so it stays on the page side.
+   Firefox's nudge of 7px toward the end leaves the 12px badge 3px past
+   the 16px favicon; 3px the other way is its mirror image. (#101) */
+:root:is([sidebar-positionend], :has(#sidebar-container[sidebar-positionend]))
+  #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-note-icon-overlay,
+:root:is([sidebar-positionend], :has(#sidebar-container[sidebar-positionend]))
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[pinned] .tab-note-icon-overlay {
+  inset-inline-end: 3px !important;
+}
+
+/* Audio badge, in the same two places: the collapsed vertical strip and
+   pinned tabs. A pinned tab is a button with no close button, so its
+   badge is the one control on it and gets one look everywhere. The glyph
+   colours further down are keyed on #TabsToolbar, which the vertical
+   strip is not in, so there the glyph kept the tab's text colour: accent
+   on a light plate, and accent on an accent plate under the pointer.
+   Here the plate is the base colour with an accent glyph, and the two
+   swap on hover. The plate hugs the 12px glyph: no padding, still round,
+   because it is a button (play, mute, unblock). fill is set as well as
+   the plate because ESR 153 colours the glyph with fill, not with color.
+   Firefox 160 and up also draw a 1px outline inside the plate; on a 12px
+   badge it crowds the glyph and does not swap on hover, so it goes. So
+   does Nova's drop shadow, which sits 1px low and makes a plate this
+   small look heavy at the bottom. (#101) */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]),
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0 !important;
+  background-color: var(--uc-color-base) !important;
+  fill: var(--uc-color-accent) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover,
+#tabbrowser-tabs .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]):hover {
+  background-color: var(--uc-color-accent) !important;
+  fill: var(--uc-color-base) !important;
+}
+/* Vertical strip with the sidebar on the right: the audio badge moves to
+   the favicon's other bottom corner, like the note badge above and for
+   the same sum. (#101) */
+:root:is([sidebar-positionend], :has(#sidebar-container[sidebar-positionend]))
+  #tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-icon-overlay:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]),
+:root:is([sidebar-positionend], :has(#sidebar-container[sidebar-positionend]))
+  #tabbrowser-tabs[orient="vertical"] .tab-icon-overlay[pinned]:not([sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  inset-inline-end: 3px !important;
 }
 
 /* adaptive tab width. Horizontal strip only, like Nova's own tab widths: in
@@ -3578,8 +3640,8 @@ sidebar-main {
   left: 10px !important;
   right: 10px !important;
   height: 1px !important;
-  background: var(--tab-selected-textcolor, #fabd2f) !important;
-  box-shadow: 0 -1px 10px 1px var(--tab-selected-textcolor, #fabd2f) !important;
+  background: var(--tab-selected-textcolor) !important;
+  box-shadow: 0 -1px 10px 1px var(--tab-selected-textcolor) !important;
 }
 
 /* Container tabs indicator. Nova puts its stripe at the top of the tab, and
@@ -3609,9 +3671,13 @@ sidebar-main {
   opacity: 1 !important;
 }
 
-/* speaker icon – always visible when tab is playing */
-.tab-icon-overlay:not([crashed]),
-.tab-icon-overlay[pinned][crashed][selected] {
+/* speaker icon – always visible when tab is playing. Not on the collapsed
+   vertical strip or on pinned tabs: the badge there keeps Nova's own place
+   and takes its size from the audio badge rules further up. The one pinned
+   case left is the selected crashed tab, whose crash badge keeps this
+   geometry. The audio rules skip [crashed]. (#101) */
+:where(#tabbrowser-tabs:not([orient="vertical"]:not([expanded]))) .tab-icon-overlay:not([crashed], [pinned]),
+:where(#tabbrowser-tabs:not([orient="vertical"]:not([expanded]))) .tab-icon-overlay[pinned][crashed][selected] {
   top: 5px !important;
   z-index: 1 !important;
   padding: 1.5px !important;
@@ -3681,11 +3747,11 @@ sidebar-main {
   background-color: var(--toolbar-color) !important;
 }
 
-.tab-icon-overlay:not([pinned], [sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+:where(#tabbrowser-tabs:not([orient="vertical"]:not([expanded]))) .tab-icon-overlay:not([pinned], [sharing], [crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
   margin-inline-end: 9.5px !important;
 }
 
-.tabbrowser-tab:not([image])
+:where(#tabbrowser-tabs:not([orient="vertical"]:not([expanded]))) .tabbrowser-tab:not([image])
   .tab-icon-overlay:not([pinned], [sharing], [crashed]) {
   top: 0 !important;
   padding: 0 !important;
@@ -4108,9 +4174,21 @@ tab-split-view-wrapper {
    native pane outline, otherwise deleting the rule just lets the uncontrolled
    grey native border return. Panes are separated by the splitter alone. The
    old padding-bottom inset only existed to seat the amber outline and is gone
-   with it. */
+   with it.
+   Firefox 162 moved the native ring to a rounded ::after on the selected
+   pane, painted in the accent colour, so it showed up amber and clipped at
+   the corners. It is suppressed the same way. Since 160 Nova also rounds the
+   unselected pane itself (border-radius plus overflow: clip), which the
+   square-corner rule further up does not reach because it targets the
+   container, not the pane. */
 #tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
   outline: none !important;
+}
+#tabbrowser-tabpanels[splitview] .split-view-panel::after {
+  outline: none !important;
+}
+#tabbrowser-tabpanels[splitview] .split-view-panel {
+  border-radius: 0 !important;
 }
 
 /* The inactive pane's URL footer is Firefox' split-view echo of #statuspanel.
@@ -4118,8 +4196,12 @@ tab-split-view-wrapper {
    rounded corner per side ("toothpaste"). Match the status panel: square all
    corners (step 1) and float it off the corner by the same spacing, mirrored
    to the right edge since the footer hugs bottom-right, not bottom-left
-   (step 2). */
-split-view-footer {
+   (step 2).
+   Firefox 162 renamed the element from split-view-footer to address-footer,
+   with the same native rules (content-area.css). Both names are listed
+   because ESR 153 still has the old one. */
+split-view-footer,
+address-footer {
   border: none !important;
   border-radius: var(--uc-radius-surface) !important;
   box-shadow: none !important;
@@ -4620,9 +4702,8 @@ html[id^="taskbartab"] #unified-extensions-button {
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
 
-  /* Urlbar / titlebar width animation */
-  #nav-bar  { transition: none !important; }
-  #titlebar { transition: none !important; }
+  /* Urlbar width animation */
+  #nav-bar { transition: none !important; }
 
   /* Auto-hide nav buttons reveal. Source order alone is not enough here: the
      hide and hover rules carry two ids (#nav-bar plus the button), which
@@ -4684,7 +4765,7 @@ html[id^="taskbartab"] #unified-extensions-button {
 
   /* Tabstrip extension-icon reveal */
   #TabsToolbar-customization-target > toolbaritem,
-  #TabsToolbar-customization-target > toolbarbutton:where(:has(~ toolbaritem)) { transition: none !important; }
+  #TabsToolbar-customization-target > :is(toolbarbutton, toolbarspring, toolbarspacer, toolbarseparator):where(:has(~ toolbaritem)) { transition: none !important; }
 
   /* Nav-bar extension-icon reveal (vertical tabs). The hide rule keeps its vertical-tabs gate inside :where(), so the
      two selectors tie and the later position wins. Only the durations go: the close delay is what lets the pointer
