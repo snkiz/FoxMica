@@ -84,7 +84,24 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
 
 ## Where things stand (update this section at the end of every session)
 
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-15
+
+- **1.1.4 (2026-12-15, ready to tag) on FoxOne 4.1.4; `VERSION` is `1.1.4`; branch `1.1-refactor`.** Milestone
+  "1.1 Refactor A": #47 (patch 10s rebuilt for 4.1's regrouped CONFIG), #48 (dead settings out: `--uc-urlbar-icons-reveal`,
+  `--uc-container-line-top`, `--uc-hide-nav-buttons`; patches 28/32 read `--uc-hover-reveal-delay`), #49 (patch 42 kept,
+  slimmed: it gives the nav buttons a hide delay FoxOne lacks; 37 6c was already gone), #50 (patch 27 keeps its two
+  widths: FoxMica sizes buttons from the bar height on `#nav-bar`/`#TabsToolbar`, FoxOne's `-auto` reads `:root`),
+  #51 (Magrathea light palette; light puzzle colour = accent), #53 (patch 54 audio badge). New: patch 56 (light-mode
+  toolbar icons at full strength; Firefox draws them at 69%), patch 60 (FoxOne's hard-coded Gruvbox colours in the
+  sidebar, Library and edit-bookmark trees now read the palette), neutral about:blank filter. Release checklist now
+  lives in `.github/RELEASE_CHECKLIST.md`.
+- **Next (B):** issues #78-#83 filed during testing (#81 hide the URL-bar search switcher, #83 vertical-tabs puzzle
+  slip, Customize-mode chevron theory unconfirmed). Full test run once the defaults are fresh in mind; A/B patch 56
+  against Mozilla's 69%.
+- Lessons (2026-12-15): `::-moz-tree-*` rules DO read `--uc-*` variables (lime test; FoxOne's comment is wrong, upstream
+  candidate). `widget.windows.mica.toplevel-backdrop` = 2 (acrylic) is a taste toggle, better in dark mode where Mica
+  is near opaque. The Windows Sandbox is the clean test bed: the maintainer's PC runs Windhawk acrylic and an
+  always-dark hack. Design rule: no pills; squircle (follows the rounding settings) or round.
 
 - **1.0.11 (2026-11-17, tagged) on FoxOne 4.0.11; `VERSION` is `1.0.11`.** A sync release. Out of `patches/` because
   FoxOne took them: patch 53 (private windows on ESR 153, FoxOne #97) and the vertical-tabs part of patch 48 (FoxOne's
