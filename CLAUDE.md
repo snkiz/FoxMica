@@ -85,7 +85,11 @@ root is FoxMica's own version (`1.0.2`, 2026-10-28). Details and the patch forma
 ## Where things stand (update this section at the end of every session)
 
 **Last updated:** 2026-12-15
-
+- 2026-12-15: 1.1.4 tagged ("So Long, and Thanks for All the Gruvbox"). FoxOne 4.1.5 is out (tab groups; FoxMica
+  untested with them); B builds on whatever FoxOne is current, tentatively "Mostly Harmless" (release names follow
+  Hitchhiker's titles). B release notes credit @dudenukm for the tab-overlap find (fixed via FoxOne #107).
+  Nav auto-hide stays at 2 (an alias of 1 since 4.1; Firn keeps click-to-cancel working). Docs go to the wiki only,
+  no Pages site. A heads-up issue for FoxOne on tree rows reading var() is drafted in Claude outputs, not filed yet.
 - **1.1.4 (2026-12-15, ready to tag) on FoxOne 4.1.4; `VERSION` is `1.1.4`; branch `1.1-refactor`.** Milestone
   "1.1 Refactor A": #47 (patch 10s rebuilt for 4.1's regrouped CONFIG), #48 (dead settings out: `--uc-urlbar-icons-reveal`,
   `--uc-container-line-top`, `--uc-hide-nav-buttons`; patches 28/32 read `--uc-hover-reveal-delay`), #49 (patch 42 kept,
